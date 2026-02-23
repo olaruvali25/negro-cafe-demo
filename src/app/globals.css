@@ -1,26 +1,78 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --night-black: #07060a;
+  --charcoal: #121017;
+  --velvet-purple: #1e1630;
+  --velvet-deep: #140f23;
+  --gold-highlight: #d9c39a;
+  --gold: #b7925a;
+  --gold-soft: #987548;
+  --gold-deep: #6f5230;
+  --soft-white: #f6f2ea;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-background: var(--night-black);
+  --color-foreground: var(--soft-white);
+  --font-sans: var(--font-body);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 8% 4%, rgba(183, 146, 90, 0.09), transparent 35%),
+    radial-gradient(circle at 84% 18%, rgba(63, 43, 96, 0.25), transparent 42%),
+    linear-gradient(180deg, #0b0811 0%, #07060a 45%, #07060a 100%);
+  color: var(--soft-white);
+  font-family: var(--font-body), sans-serif;
+  scroll-behavior: smooth;
+}
+
+.font-display {
+  font-family: var(--font-display), serif;
+  letter-spacing: 0.01em;
+}
+
+.section-shell {
+  margin-inline: auto;
+  width: min(100%, 80rem);
+  padding-inline: 1rem;
+  padding-top: 5rem;
+}
+
+@media (min-width: 768px) {
+  .section-shell {
+    padding-inline: 2rem;
+    padding-top: 7rem;
+  }
+}
+
+.section-eyebrow {
+  color: var(--gold);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.28em;
+  margin-bottom: 0.9rem;
+}
+
+.gold-dust {
+  background-image:
+    radial-gradient(circle, rgba(183, 146, 90, 0.22) 0 1px, transparent 1.3px),
+    radial-gradient(circle, rgba(183, 146, 90, 0.16) 0 1px, transparent 1.3px);
+  background-size: 160px 160px, 180px 180px;
+  background-position: 0 0, 85px 70px;
+  animation: drift 26s linear infinite;
+}
+
+@keyframes drift {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(-1.2%, 1%, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
 }
